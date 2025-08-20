@@ -1,0 +1,27 @@
+
+<!DOCTYPE html><html><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Admin Dashboard – IskolarLink</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="/css/styles.css">
+</head><body>
+<div class="topbar"></div>
+<div class="sidebar">
+  <div class="nav-item" data-toggle="schMenu"><span><i class="fa-solid fa-user-graduate"></i> Scholars</span><i class="fa-solid fa-chevron-down"></i></div>
+  <div class="submenu" id="schMenu">
+    <a href="/admin/scholar_management.html">Scholar Management</a>
+    <a href="/admin/reports.html">Reports</a>
+  </div>
+  <div class="nav-item" onclick="logout()"><span><i class="fa-solid fa-right-from-bracket"></i> Logout</span></div>
+</div>
+<div class="main container">
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:16px">
+    <div class="card"><div class="notice">Total Scholars</div><h2 id="totalSch">0</h2></div>
+    <div class="card"><div class="notice">Statuses</div><div>Good: <b id="countGood">0</b> • Warn: <b id="countWarn">0</b> • Fail: <b id="countBad">0</b></div></div>
+    <div class="card"><div class="notice">Recent Changes</div><div id="recentLogs" class="notice">—</div></div>
+  </div>
+</div>
+<div id="chat-root"></div>
+<script src="/js/storage.js"></script><script src="/js/auth.js"></script><script src="/js/ui.js"></script><script src="/js/notifications.js"></script><script src="/js/chat.js"></script><script src="/js/admin.js"></script>
+<script>mountAdminDashboard();</script>
+</body></html>

@@ -1,0 +1,28 @@
+
+<!DOCTYPE html><html><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Scholar Dashboard – IskolarLink</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="/css/styles.css">
+</head><body>
+<div class="topbar"></div>
+<div class="container">
+  <div class="card" style="display:flex;align-items:center;gap:18px">
+    <div class="avatar" id="schRing" style="width:96px;height:96px"><img id="schAvatar"/></div>
+    <div>
+      <h2 id="welcomeTxt"></h2>
+      <div>Status: <span class="badge" id="statLabel"></span></div>
+      <div style="margin-top:8px"><div class="notice">Renewal Progress</div><div class="progress"><span id="renewBar" style="width:0;background:linear-gradient(90deg,var(--good),var(--brand))"></span></div></div>
+    </div>
+  </div>
+</div>
+<div id="chat-root"></div>
+<script src="/js/storage.js"></script><script src="/js/auth.js"></script><script src="/js/ui.js"></script><script src="/js/notifications.js"></script><script src="/js/chat.js"></script>
+<script>
+requireAuth(['scholar']); const u=currentUser(); mountTopBar(u); mountChat(u);
+document.getElementById('schAvatar').src=u.avatar; document.getElementById('welcomeTxt').textContent='Welcome, '+(u.name||u.email)+'!';
+document.getElementById('statLabel').textContent=(u.status==='good'?'Good':u.status==='warn'?'Warning':'Failing'); document.getElementById('statLabel').className='badge '+(u.status==='good'?'good':u.status==='warn'?'warn':'bad');
+document.getElementById('schRing').classList.add(u.status==='good'?'status-good':u.status==='warn'?'status-warn':'status-bad');
+document.getElementById('renewBar').style.width=(u.renewal||0)+'%';
+</script>
+</body></html>

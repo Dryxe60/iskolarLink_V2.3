@@ -1,0 +1,24 @@
+
+<!DOCTYPE html><html><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Scholar Portfolio – IskolarLink</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="/css/styles.css">
+</head><body>
+<div class="topbar"></div>
+<div class="container">
+  <div class="card" style="display:flex; gap:18px; align-items:center">
+    <div id="pfpWrap" class="avatar" style="width:96px;height:96px"><img id="pfp"/></div>
+    <div><h2 id="schName">Scholar Name</h2><div class="notice" id="schEmail">email</div><div>Status: <span class="badge" id="statusText"></span></div></div>
+    <div style="margin-left:auto;display:flex;gap:8px"><button class="btn good" id="btnGood">Good</button><button class="btn warn" id="btnWarn">Warning</button><button class="btn bad" id="btnBad">Failing</button></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr; gap:16px; margin-top:16px">
+    <div class="card"><h3>Grades (Manual)</h3><table class="table"><thead><tr><th>Subject</th><th>Units</th><th>Grade</th></tr></thead><tbody id="gradeBody"></tbody></table><button class="btn" id="addRow">Add Row</button></div>
+    <div class="card"><h3>Documents</h3><input type="file" id="docFile"/><ul id="docList"></ul></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Expenses</h3><table class="table"><thead><tr><th>Label</th><th>Amount</th><th>Date</th></tr></thead><tbody id="expenseBody"></tbody></table><button class="btn" id="addExpense">Add Expense</button></div>
+</div>
+<div id="chat-root"></div>
+<script src="/js/storage.js"></script><script src="/js/auth.js"></script><script src="/js/ui.js"></script><script src="/js/notifications.js"></script><script src="/js/chat.js"></script><script src="/js/portfolio.js"></script>
+<script>mountScholarPortfolio();</script>
+</body></html>

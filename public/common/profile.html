@@ -1,0 +1,26 @@
+
+<!DOCTYPE html><html><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Profile – IskolarLink</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="/css/styles.css">
+</head><body>
+<div class="topbar"></div>
+<div class="container">
+  <div class="card">
+    <h2>Profile</h2>
+    <div style="display:flex;gap:20px;align-items:center;margin-top:12px">
+      <div class="avatar" style="width:120px;height:120px"><img id="profAvatar"/></div>
+      <div style="flex:1">
+        <label>Name</label><input id="profName"/>
+        <label style="margin-top:8px;display:block">Email</label><input id="profEmail" readonly/>
+        <label style="margin-top:8px;display:block">Change Photo</label><input type="file" id="profFile" accept="image/*"/>
+        <div style="margin-top:10px"><button class="btn primary" id="saveProfile">Save</button> <button class="btn" onclick="logout()">Logout</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="chat-root"></div>
+<script src="/js/storage.js"></script><script src="/js/auth.js"></script><script src="/js/ui.js"></script><script src="/js/notifications.js"></script><script src="/js/chat.js"></script><script src="/js/profile.js"></script>
+<script>mountProfilePage(); mountChat(currentUser());</script>
+</body></html>

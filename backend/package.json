@@ -1,0 +1,13 @@
+{
+  "name": "iskolar_v23_stub",
+  "private": true,
+  "version": "2.3.0",
+  "description": "Static server stub for IskolarLink v2.3",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

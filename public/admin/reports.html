@@ -1,0 +1,19 @@
+
+<!DOCTYPE html><html><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Reports – IskolarLink</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="/css/styles.css">
+</head><body>
+<div class="topbar"></div>
+<div class="container">
+  <div class="card">
+    <h2>Status Change History</h2>
+    <table class="table"><thead><tr><th>Scholar</th><th>Old</th><th>New</th><th>Reason</th><th>Changed By</th><th>When</th></tr></thead><tbody id="reportBody"></tbody></table>
+    <button class="btn" id="exportCSV">Export CSV</button>
+  </div>
+</div>
+<div id="chat-root"></div>
+<script src="/js/storage.js"></script><script src="/js/auth.js"></script><script src="/js/ui.js"></script><script src="/js/notifications.js"></script><script src="/js/chat.js"></script><script src="/js/reports.js"></script>
+<script>mountReports();</script>
+</body></html>
